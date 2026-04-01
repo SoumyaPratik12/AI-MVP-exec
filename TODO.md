@@ -1,0 +1,18 @@
+- [x] Analyze current models/routes and confirm relationship-graph implementation plan
+- [ ] Add `EntityLink` model to `db/models.py`
+- [ ] Add Alembic migration for `entity_links` table + indexes + uniqueness
+- [ ] Extend `api/routes/admin.py` with:
+  - [ ] link create/list/delete endpoints
+  - [ ] link-chain retrieval endpoint
+  - [ ] graph/dependency lookup endpoint
+  - [ ] allowed pair validation for required cross-links
+  - [ ] entity existence validation
+- [ ] Add thorough API tests in `tests/test_backend.py`:
+  - [ ] happy-path linking for each required relationship
+  - [ ] invalid pair rejection
+  - [ ] missing-entity rejection
+  - [ ] duplicate-link rejection
+  - [ ] chain/graph traversal validation
+- [ ] Run compile checks
+- [ ] Run Alembic upgrade
+- [ ] Run full backend test suite and report findings

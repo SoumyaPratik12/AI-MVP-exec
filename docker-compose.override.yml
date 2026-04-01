@@ -1,0 +1,66 @@
+version: "3.9"
+# docker-compose.override.yml — local development overrides
+# Automatically merged by `docker compose up` when present.
+# Provides: hot-reload, SQLite, no TLS, relaxed auth.
+
+services:
+
+  ai-exec-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env.development
+    environment:
+      DATABASE_URL: sqlite:////app/data/app.db
+      LOG_LEVEL: debug
+      UVICORN_WORKERS: "1"
+    volumes:
+      # Mount source for hot-reload (override CMD)
+      - .:/app
+      - uploads_data:/app/data/uploads
+      - runs_data:/app/output/runs
+    command: >
+      sh -c "python scripts/run_migrations.py &&
+             python -m uvicorn backend_app:app
+               --host 0.0.0.0
+               --port 8000
+               --reload
+               --log-level debug"
+    ports:
+      - "8000:8000"
+    # No postgres dependency in dev (SQLite)
+    depends_on: {}
+
+  ai-exec-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "3000:80"
+
+  nginx:
+    # In dev, use the simple HTTP-only nginx config
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "80:80"
+    # No TLS in dev
+    depends_on:
+      - ai-exec-api
+
+  # Disable postgres in dev (SQLite used instead)
+  postgres:
+    profiles:
+      - postgres
+
+  # Disable monitoring in dev unless explicitly requested
+  prometheus:
+    profiles:
+      - monitoring
+
+  grafana:
+    profiles:
+      - monitoring

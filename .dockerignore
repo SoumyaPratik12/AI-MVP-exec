@@ -1,0 +1,38 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+
+# Runtime data (mounted as volumes)
+output/runs/
+data/app.db
+data/test.db
+data/uploads/
+
+# Egg info
+ai_exec_mvp.egg-info/
+
+# Environment files — never bake secrets into image
+.env
+.env.*
+!.env.example
+
+# Deploy configs — not needed in runtime image
+deploy/
+.github/
+
+# Frontend source — built separately
+frontend/
+
+# Editor / OS
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Test artifacts
+tests/

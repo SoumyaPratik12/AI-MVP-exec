@@ -1,0 +1,10 @@
+timestamp,feature_name,usage_count,drop_off_rate
+2024-01-10 08:00:00,onboarding_flow,1250,12.5
+2024-01-10 08:00:00,dashboard_v2,3400,8.2
+2024-01-10 08:00:00,export_reports,620,22.1
+2024-01-10 09:00:00,onboarding_flow,1180,15.8
+2024-01-10 09:00:00,dashboard_v2,3190,9.5
+2024-01-10 09:00:00,export_reports,580,25.3
+2024-01-10 10:00:00,onboarding_flow,1050,19.2
+2024-01-10 10:00:00,dashboard_v2,2950,11.1
+2024-01-10 10:00:00,export_reports,540,28.7

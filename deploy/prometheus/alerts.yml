@@ -1,0 +1,50 @@
+groups:
+  - name: ai_exec_api
+    interval: 30s
+    rules:
+
+      # API down
+      - alert: APIDown
+        expr: up{job="ai_exec_api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "AI Exec API is down"
+          description: "The API has been unreachable for more than 1 minute."
+
+      # High error rate (5xx)
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_requests_total{job="ai_exec_api", status=~"5.."}[5m]))
+          /
+          sum(rate(http_requests_total{job="ai_exec_api"}[5m])) > 0.05
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High 5xx error rate on AI Exec API"
+          description: "Error rate is {{ $value | humanizePercentage }} over the last 5 minutes."
+
+      # High p95 latency
+      - alert: HighLatency
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket{job="ai_exec_api"}[5m])) by (le)
+          ) > 2.0
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High p95 latency on AI Exec API"
+          description: "p95 latency is {{ $value }}s."
+
+      # Postgres down
+      - alert: PostgresDown
+        expr: up{job="postgres"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Postgres is down"
+          description: "Postgres exporter has been unreachable for more than 1 minute."
